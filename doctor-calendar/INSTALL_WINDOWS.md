@@ -1,0 +1,171 @@
+# 🪟 تثبيت Flutter على ويندوز — خطوة بخطوة (PowerShell)
+
+> سبب الخطأ عندك: الأمر `flutter` غير موجود في النظام. الحل: تنزيل Flutter وإضافته إلى PATH.
+
+---
+
+## الخطوة 0 — ملاحظة مهمة على المجلد الذي أنت فيه
+
+أنت الآن في:
+
+```
+E:\projects\CliniTime\medigo-main
+```
+
+هذا **مجلد مشروع آخر (medigo)**، وليس التطبيق الذي بنيناه. تطبيق الرزنامة داخل مجلد اسمه `doctor-calendar`، وهو بدوره داخل مستودع `platform_smart_time`.
+
+⚠️ **لا تشغّل `flutter run` داخل `medigo-main`** — قد تحاول الحزم والبناء على مشروع ليس لنا.
+
+للتحقق من مكانك: `Get-ChildItem` ويجب أن ترى مجلداً اسمه `doctor-calendar` ومعه `pubspec.yaml` بداخله.
+
+---
+
+## الخطوة 1 — تنزيل Flutter (يدوياً — الأسهل على ويندوز)
+
+1. افتح هذا الرابط في المتصفح:
+
+```
+https://storage.googleapis.com/flutter_infra_release/releases/stable/windows/flutter_windows_3.35.7-stable.zip
+```
+
+> الحجم ~1.64 GB. (نسخة 3.35.7 متوافقة تماماً مع تطبيقنا الذي يحتاج Dart ^3.9.2)
+
+2. أنشئ مجلداً للتثبيت — مثال:
+
+```
+E:\dev\flutter
+```
+
+3. افتح ملف ZIP ← استخرجه داخل `E:\dev` بحيث تصبح النتيجة:
+
+```
+E:\dev\flutter\bin\flutter.bat
+```
+
+> لا تستخرج الملفات داخل `C:\Program Files` لأنها تحتاج صلاحيات مدير وقد تُشوّش على المطوّرين.
+
+بديل عبر PowerShell (تنزيل + استخراج تلقائي):
+
+```powershell
+New-Item -ItemType Directory -Force E:\dev | Out-Null
+$zip = "$env:TEMP\flutter.zip"
+Invoke-WebRequest -Uri "https://storage.googleapis.com/flutter_infra_release/releases/stable/windows/flutter_windows_3.35.7-stable.zip" -OutFile $zip
+Expand-Archive -Path $zip -DestinationPath E:\dev -Force
+Remove-Item $zip
+E:\dev\flutter\bin\flutter.bat --version
+```
+
+---
+
+## الخطوة 2 — إضافة Flutter إلى PATH (مرة واحدة فقط)
+
+```powershell
+# أضف المسار لحسابك (لا يحتاج مدير)
+[Environment]::SetEnvironmentVariable(
+  "Path",
+  $env:Path + ";" + "E:\dev\flutter\bin",
+  "User"
+)
+
+# أغلق PowerShell وافتحه من جديد، ثم تحرّك:
+flutter --version
+```
+
+> لماذا الإغلاق؟ متغيّر PATH لا يتحدّث في الجلسة الحالية. بعد فتح نافذة جديدة سيعمل `flutter` من أي مكان.
+
+**تحقق سريع بديل دون إعادة التشغيل:**
+
+```powershell
+E:\dev\flutter\bin\flutter.bat --version
+```
+
+---
+
+## الخطوة 3 — فحص البيئة
+
+```powershell
+flutter doctor -v
+```
+
+المتوقع: علامة ✓ على **Flutter** و **Chrome**. أي علامة ✗ أخرى (Android Studio / Visual Studio) **لا تهمنا الآن** — نحن نجرّب في المتصفح.
+
+إن أردت لاحقاً بناء APK على جهازك ستحتاج Android Studio (سنرجعه حين نصل إلى الهاتف).
+
+---
+
+## الخطوة 4 — الوصول إلى مجلد التطبيق الصحيح
+
+لم أنشئ `medigo-main`، ولا أعرف كيف وصل إلى جهازك. تأكد أولاً أين استنسخت المستودع:
+
+```powershell
+# ابحث عن مجلد doctor-calendar على القرص E
+Get-ChildItem -Path E:\ -Directory -Recurse -Filter "doctor-calendar" -ErrorAction SilentlyContinue | Select-Object FullName
+```
+
+**ثم اذهب إلى:**
+
+```powershell
+cd E:\projects\CliniTime\...\platform_smart_time\doctor-calendar
+```
+
+(استبدل `...` بالمسار الذي ظهر في نتائج البحث)
+
+للتحقق أنك في المكان الصحيح:
+
+```powershell
+# يجب أن ترى ملف pubspec.yaml
+Get-ChildItem pubspec.yaml
+```
+
+**لو لم تجد الاستنساخ أصلاً، استنسخ من جديد:**
+
+```powershell
+cd E:\projects\CliniTime
+git clone https://github.com/khaledction/platform_smart_time.git
+cd platform_smart_time\doctor-calendar
+```
+
+---
+
+## الخطوة 5 — التشغيل
+
+```powershell
+flutter pub get
+flutter run -d chrome
+```
+
+سيطبع Flutter سطراً مثل:
+
+```
+Launching lib\main.dart on Chrome in debug mode...
+```
+
+ثم يفتح Chrome على رابط من نوع `http://localhost:XXXXX`. إن لم يفتح تلقائياً انسخ الرابط يدوياً.
+
+**لإيقاف التشغيل:** في نفس الطرفية اضغط `q` ثم Enter.
+
+**أو:** أغلق Chrome واعد الأمر مرة أخرى لاحقاً.
+
+---
+
+## الخطوة 6 — إن ظهرت أخطاء
+
+| الخطأ | المعنى | الحل |
+|---|---|---|
+| `flutter not recognized` | PATH لم يتحدّث | أغلق PowerShell كلياً وافتحه من جديد |
+| `ExecutePackage failed` / Windows Defender | الملف مقفل | تشغيل PowerShell كمسؤول ثم `flutter doctor` |
+| `pub get failed` | لا إنترنت أو حجب | تحقق من الاتصال، أعد `flutter pub get` |
+| `SocketException` أو timeout | حجب الحزم | جرّب شبكة أخرى |
+| `No devices found` | Chrome غير مكتشف | `flutter config --enable-web` ثم `flutter devices` |
+
+---
+
+## الخطأ الشائع عند المستخدمين: تشغيل الأمر في مجلد خاطئ
+
+الناتج:
+
+```
+Error: No pubspec.yaml file found.
+```
+
+الإصلاح: أنت خارج مجلد التطبيق. عد إلى المسار الذي فيه `pubspec.yaml` (كما في الخطوة 4).
