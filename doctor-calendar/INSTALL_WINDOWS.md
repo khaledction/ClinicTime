@@ -277,3 +277,74 @@ $new = ($p -split ';' | Where-Object { $_ -ne 'E:\dev\flutter\bin' }) -join ';'
 | أضفت `E:\dev\flutter` بدل `E:\dev\flutter\bin` | مسار ناقص | احذف السطر وأضف الصحيح مع `\bin` |
 | المسار مختلف عندك | استخرجت في مكان آخر | استخدم المسار الذي يظهر في نتيجة `Test-Path` |
 | النسخة قديمة بعد التحديث | PATH يشير لنسخة ثم استُبدلت | أعد التحقق بـ `where.exe flutter` |
+
+---
+
+## ✅ بعد نجاح تشغيل Flutter (قائمة الأوامر ظهرت)
+
+إن رأيت قائمة أوامر Flutter مثل `flutter create`, `flutter run`… فالتثبيت نجح.
+اتبع التالي بالترتيب، في **نفس** نافذة PowerShell:
+
+### 1) اجعل الأمر `flutter` متاحاً الآن (بدون إعادة تشغيل)
+
+```powershell
+$env:Path += ";E:\dev\flutter\bin"
+flutter --version
+flutter devices
+```
+
+- `flutter --version` يجب أن يعرض نسخة 3.35.x.
+- `flutter devices` يجب أن يعرض **Chrome** ضمن الأجهزة. إن لم يظهر، لا مشكلة — سنستخدم خيار `web-server`.
+
+### 2) اذهب إلى مجلد التطبيق (وليس medigo-main)
+
+```powershell
+Get-ChildItem -Path E:\projects\CliniTime -Directory -Recurse -Filter "doctor-calendar" -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName
+```
+
+انسخ المسار الظاهر ثم:
+
+```powershell
+cd "المسار-الذي-نسخته"
+Get-ChildItem pubspec.yaml    # يجب أن يظهر pubspec.yaml فقط
+```
+
+### 3) نزّل الحزم
+
+```powershell
+flutter pub get
+```
+
+> إن ظهر `Got socket error ... pub.dev` (مثل ما رأيته أثناء تثبيت Flutter) — هذا اضطراب شبكة مؤقت، **أعد الأمر**؛ غالباً ينجح في المحاولة الثانية.
+
+بديل عند تكرار فشل الشبكة (مرايا):
+
+```powershell
+$env:PUB_HOSTED_URL = "https://pub.flutter-io.cn"
+$env:FLUTTER_STORAGE_BASE_URL = "https://storage.flutter-io.cn"
+flutter pub get
+```
+
+### 4) شغّل التطبيق
+
+**الخيار أ — متصفح Chrome تلقائياً:**
+
+```powershell
+flutter run -d chrome
+```
+
+سيفتح Chrome على التطبيق. أغلق Chrome لإنهاء الجلسة، أو اضغط `q` في الطرفية.
+
+**الخيار ب — إن لم يُكتشف Chrome (أو تريد رابطاً تفتحه أنت):**
+
+```powershell
+flutter run -d web-server --web-port=8081 --web-hostname=127.0.0.1
+```
+
+سيعرض سطراً مثل `lib\main.dart is being served at http://127.0.0.1:8081` — افتحه في أي متصفح.
+
+### 5) أول تجربة
+
+افتح `TRIAL.md` واتبع الخطوات: اسم العيادة والطبيب ← موعدان بنفس الوقت ← تعارض ← «تمت الزيارة» بمبلغ ← تذكير واتساب.
+
+> بيانات نسخة Chrome محلية في المتصفح. للبدء من جديد: نافذة Incognito، أو احذف مفاتيح `flutter.ct_*` من Local Storage في أدوات المطوّر.
