@@ -1,0 +1,80 @@
+# ============================================================
+# ⚠️ الأسرار — لا تُرفع أبداً
+# ============================================================
+*.pem
+# ✅ المفتاح العام آمن ويجب رفعه (التطبيق يتحقق به)
+!license-tool/public_key.pem
+*.jks
+*.keystore
+key.properties
+.env
+.env.*
+!.env.example
+
+# سجل المشتركين (بيانات عملاء حقيقية)
+license-tool/subscriptions.json
+license-tool/subscriptions.csv
+
+# ============================================================
+# Flutter / Dart
+# ============================================================
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+pubspec.lock
+
+# Android
+android/.gradle/
+android/captures/
+android/local.properties
+android/app/debug/
+android/app/profile/
+android/app/release/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+output.json
+
+# iOS
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+ios/Flutter/Generated.xcconfig
+ios/Flutter/flutter_export_environment.sh
+ios/Flutter/ephemeral/
+ios/Runner/GeneratedPluginRegistrant.*
+**/*.xcworkspace/xcuserdata/
+**/*.xcodeproj/xcuserdata/**
+**/DerivedData/
+
+# ============================================================
+# مخرجات البناء والتسليم
+# ============================================================
+dist/web-preview/
+dist/*.apk
+
+# ============================================================
+# محرّرات وأنظمة
+# ============================================================
+.idea/
+.vscode/
+*.iml
+*.swp
+.DS_Store
+Thumbs.db
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# ملفات مؤقتة
+*.log
+*.tmp

@@ -1,0 +1,7 @@
+# أضف هذه الحزم إلى pubspec.yaml في مشروع Flutter
+dependencies:
+  flutter:
+    sdk: flutter
+  device_info_plus: ^11.0.0     # استخراج معرّف الجهاز
+  pointycastle: ^3.9.1          # التحقق من توقيع RSA
+  shared_preferences: ^2.3.2    # حفظ كود التفعيل على الجهاز

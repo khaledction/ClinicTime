@@ -1,0 +1,19 @@
+# توحيد نهايات الأسطر عبر الأنظمة
+* text=auto eol=lf
+
+# ملفات ثنائية
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ttf binary
+*.otf binary
+*.jks binary
+*.apk binary
+
+# ملفات اللغة
+*.dart text
+*.yaml text
+*.yml text
+*.py text
+*.md text
+*.sql text
