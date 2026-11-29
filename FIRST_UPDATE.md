@@ -18,16 +18,16 @@
 ### 🔗 الروابط
 
 - **الإصدار (مع ملفات التحميل):**
-  https://github.com/khaledction/platform_smart_time/releases/tag/first-update
+  https://github.com/khaledction/ClinicTime/releases/tag/first-update
 - **الشيفرة عند هذه النقطة:**
-  https://github.com/khaledction/platform_smart_time/tree/first-update
+  https://github.com/khaledction/ClinicTime/tree/first-update
 
 ### 📦 ملفات التحميل المرفقة بالإصدار
 
 | الملف | الحجم | الرابط المباشر |
 |---|---|---|
-| `clinictime-first-update.apk` | 35.4 MB | [تحميل](https://github.com/khaledction/platform_smart_time/releases/download/first-update/clinictime-first-update.apk) |
-| `clinictime-web-preview.tar.gz` | 27.6 MB | [تحميل](https://github.com/khaledction/platform_smart_time/releases/download/first-update/clinictime-web-preview.tar.gz) |
+| `clinictime-first-update.apk` | 35.4 MB | [تحميل](https://github.com/khaledction/ClinicTime/releases/download/first-update/clinictime-first-update.apk) |
+| `clinictime-web-preview.tar.gz` | 27.6 MB | [تحميل](https://github.com/khaledction/ClinicTime/releases/download/first-update/clinictime-web-preview.tar.gz) |
 
 ---
 
@@ -57,13 +57,13 @@
 ### 1) عرض الملفات فقط (بدون تغيير مشروعك)
 افتح الرابط في المتصفح:
 ```
-https://github.com/khaledction/platform_smart_time/tree/first-update
+https://github.com/khaledction/ClinicTime/tree/first-update
 ```
 
 ### 2) استخراج نسخة كاملة للعمل عليها
 ```powershell
 # في PowerShell
-git clone --branch first-update https://github.com/khaledction/platform_smart_time.git clinictime-v1
+git clone --branch first-update https://github.com/khaledction/ClinicTime.git clinictime-v1
 cd clinictime-v1
 ```
 

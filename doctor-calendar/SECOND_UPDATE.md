@@ -4,12 +4,28 @@
 
 ---
 
+## ⚠️ قاعدة التسمية الموحّدة (مهمة)
+
+| العنصر | القيمة الرسمية |
+|---|---|
+| اسم المستودع | **`ClinicTime`** |
+| رابط GitHub | `https://github.com/khaledction/ClinicTime` |
+| مجلد git المحلي | `E:\projects\CliniTime\workspace\ClinicTime` |
+| مجلد التطبيق | `...\ClinicTime\doctor-calendar` |
+| أرشيف ZIP | `ClinicTime-main.zip` |
+| حزمة المصدر | `doctor-calendar-source.zip` |
+| APK | `ClinicTime-DoctorCalendar-v1.0.0.apk` |
+
+> الاسم القديم `platform_smart_time` **ملغى**. GitHub يعيد توجيهه (301) لكن **لا تستخدمه** في أي وثيقة أو أمر جديد.
+
+---
+
 ## أولاً: الالتزامات الثابتة (لا تُنسى ولا تُخالف)
 
 ### النطاق
 - [x] **طبيب واحد فقط** — لا منصّة، لا تعدد أطباء في هذا التطبيق.
 - [x] **الطبيب هو من يضيف المواعيد على موبايله** — لا حجز من المريض بأي شكل.
-- [x] التطبيق **صغير وبسيط** — التوسّع يبقى في المشروع القديم (`platform_smart_time` قبل first-update).
+- [x] التطبيق **صغير وبسيط** — التوسّع يبقى في المشروع القديم (`ClinicTime` قبل first-update).
 - [x] لا Supabase ولا خادم — كل شيء محلي على الجهاز.
 
 ### الميزات المُلزِمة
@@ -25,7 +41,7 @@
 - [x] أوامر **PowerShell** (Windows) لكل ما ينفّذه المستخدم محلياً.
 - [x] نقاط استقرار متسلسلة: `first-update` → **`second-update`** → …
 - [x] وسم annotated + GitHub release + نسخة احتياطية عند كل نقطة استقرار.
-- [x] **لا مستودع جديد** — نفس المستودع `khaledction/platform_smart_time`.
+- [x] **لا مستودع جديد** — نفس المستودع `khaledction/ClinicTime`.
 - [x] المشروع القديم: **لا نعيد توليد مفاتيح RSA**، keystore `clinic`/`clinic2026` و package `com.myclinic.app` لا يتغيران.
 - [x] الهوية: **ClinicTime** في كل مكان.
 
@@ -42,7 +58,7 @@
 ```
 E:\projects\CliniTime\
 ├── workspace\                      ← مستودع git (المصدر الرسمي)
-│   └── platform_smart_time\        ← git clone
+│   └── ClinicTime\                 ← git clone
 │       ├── doctor-calendar\        ★ التطبيق الجاري تطويره
 │       ├── flutter-app\            (القديم — مجمّد)
 │       └── clinic-app\             (القديم — مجمّد)
@@ -55,7 +71,7 @@ E:\projects\CliniTime\
 **لماذا هذا الترتيب؟**
 - `workspace` منفصل عن `downloads` حتى لا تختلط نسخة git بملفات ZIP.
 - مجلد `backups` للنسخ الدورية.
-- تسمية `platform_smart_time` مطابقة لاسم المستودع (git لا يخلق نجاحاً مع أسماء عشوائية).
+- تسمية `ClinicTime` مطابقة لاسم المستودع (git لا يخلق نجاحاً مع أسماء عشوائية).
 
 ### أوامر الإنشاء
 
@@ -66,7 +82,7 @@ New-Item -ItemType Directory -Force E:\projects\CliniTime\backups | Out-Null
 
 cd E:\projects\CliniTime\workspace
 # عند توفر GitHub:
-# git clone https://github.com/khaledction/platform_smart_time.git
+# git clone https://github.com/khaledction/ClinicTime.git
 # وإلا: فكّ ZIP المصدر هنا وأعد تسمية المجلد
 ```
 
@@ -97,7 +113,7 @@ cd E:\projects\CliniTime\workspace
 بعد أي تعديل أقوم به هنا:
 
 ```powershell
-cd E:\projects\CliniTime\workspace\platform_smart_time
+cd E:\projects\CliniTime\workspace\ClinicTime
 git pull
 cd doctor-calendar
 flutter pub get        # فقط عند تغيّر الحزم

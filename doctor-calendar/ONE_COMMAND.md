@@ -16,7 +16,7 @@
 ```powershell
 # ============== إعدادات ==============
 $ProjectDir = "E:\projects\CliniTime\doctor-calendar"
-$ZipUrl = "https://github.com/khaledction/platform_smart_time/releases/download/second-update/doctor-calendar-source.zip"
+$ZipUrl = "https://github.com/khaledction/ClinicTime/releases/download/second-update/doctor-calendar-source.zip"
 # =====================================
 
 # 1) أنشئ المجلد ونظّفه
@@ -75,7 +75,7 @@ curl.exe --version
 
 ```powershell
 # 1) نزّل
-curl.exe -L --retry 5 -o "$env:TEMP\doctor-calendar.zip" "https://github.com/khaledction/platform_smart_time/releases/download/second-update/doctor-calendar-source.zip"
+curl.exe -L --retry 5 -o "$env:TEMP\doctor-calendar.zip" "https://github.com/khaledction/ClinicTime/releases/download/second-update/doctor-calendar-source.zip"
 
 # 2) تحقّق من الحجم (يجب ~2.5 MB)
 (Get-Item "$env:TEMP\doctor-calendar.zip").Length
@@ -118,14 +118,14 @@ True
 
 بديل 1 — تنزيل من المتصفح:
 > افتح هذا الرابط في Chrome/Edge، سيُحمَّل تلقائياً إلى Downloads:
-> `https://github.com/khaledction/platform_smart_time/releases/download/second-update/doctor-calendar-source.zip`
+> `https://github.com/khaledction/ClinicTime/releases/download/second-update/doctor-calendar-source.zip`
 > ثم أعد الخطوة 3 فما بعدها.
 
 بديل 2 — git:
 ```powershell
 git --version
-git clone https://github.com/khaledction/platform_smart_time.git E:\projects\CliniTime\platform_smart_time
-cd E:\projects\CliniTime\platform_smart_time\doctor-calendar
+git clone https://github.com/khaledction/ClinicTime.git E:\projects\CliniTime\ClinicTime
+cd E:\projects\CliniTime\ClinicTime\doctor-calendar
 flutter pub get
 flutter run -d chrome
 ```

@@ -9,7 +9,7 @@
 حمّل مباشرة من المتصفح هذا الرابط (جرّبه — لا يحتاج PowerShell):
 
 ```
-https://github.com/khaledction/platform_smart_time/releases/download/second-update/doctor-calendar-source.zip
+https://github.com/khaledction/ClinicTime/releases/download/second-update/doctor-calendar-source.zip
 ```
 
 > حجمه **2.5 MB** فقط، ويحتوي التطبيق كاملاً. اختبرته: فكّ ضغط + `pub get` + `analyze` + 6/6 اختبارات ✅
@@ -31,7 +31,7 @@ PowerShell القديم (5.1) سيء في التنزيلات الكبيرة/ال
 
 ```powershell
 cd E:\projects\CliniTime
-curl.exe -L --retry 5 --retry-delay 3 -C - -o doctor-calendar.zip "https://github.com/khaledction/platform_smart_time/releases/download/second-update/doctor-calendar-source.zip"
+curl.exe -L --retry 5 --retry-delay 3 -C - -o doctor-calendar.zip "https://github.com/khaledction/ClinicTime/releases/download/second-update/doctor-calendar-source.zip"
 ```
 
 - `--retry 5` يعيد المحاولة تلقائياً
@@ -51,7 +51,7 @@ Test-Path pubspec.yaml
 ## الطريقة 2 — APK جاهز على الهاتف (بلا Flutter ولا بناء)
 
 ```
-https://github.com/khaledction/platform_smart_time/releases/download/second-update/ClinicTime-DoctorCalendar-v1.0.0.apk
+https://github.com/khaledction/ClinicTime/releases/download/second-update/ClinicTime-DoctorCalendar-v1.0.0.apk
 ```
 
 نزّله على هاتفك وثبّته. هذا هو التطبيق الحقيقي — لا يحتاج حاسوباً.
@@ -99,8 +99,8 @@ flutter run -d chrome
 
 ```powershell
 git --version
-git clone https://github.com/khaledction/platform_smart_time.git E:\projects\CliniTime\platform_smart_time
-cd E:\projects\CliniTime\platform_smart_time\doctor-calendar
+git clone https://github.com/khaledction/ClinicTime.git E:\projects\CliniTime\ClinicTime
+cd E:\projects\CliniTime\ClinicTime\doctor-calendar
 flutter pub get
 flutter run -d chrome
 ```

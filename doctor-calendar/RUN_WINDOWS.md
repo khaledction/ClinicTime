@@ -22,12 +22,12 @@
 
 ```powershell
 New-Item -ItemType Directory -Force E:\projects\CliniTime | Out-Null
-$zip = "E:\projects\CliniTime\platform_smart_time.zip"
-Invoke-WebRequest -Uri "https://codeload.github.com/khaledction/platform_smart_time/zip/refs/heads/main" -OutFile $zip
+$zip = "E:\projects\CliniTime\ClinicTime.zip"
+Invoke-WebRequest -Uri "https://codeload.github.com/khaledction/ClinicTime/zip/refs/heads/main" -OutFile $zip
 ```
 
 > الحجم ~27 MB. لو رفض `Invoke-WebRequest` لأي سبب، حمّله من المتصفح مباشرة:
-> `https://github.com/khaledction/platform_smart_time/archive/refs/heads/main.zip`
+> `https://github.com/khaledction/ClinicTime/archive/refs/heads/main.zip`
 
 ### 2) استخرجه
 
@@ -38,13 +38,13 @@ Expand-Archive -Path $zip -DestinationPath E:\projects\CliniTime -Force
 ستحصل على مجلد باسم:
 
 ```
-E:\projects\CliniTime\platform_smart_time-main\
+E:\projects\CliniTime\ClinicTime-main\
 ```
 
 ### 3) ادخل إلى مجلد التطبيق بالضبط
 
 ```powershell
-cd E:\projects\CliniTime\platform_smart_time-main\doctor-calendar
+cd E:\projects\CliniTime\ClinicTime-main\doctor-calendar
 ```
 
 ### 4) تأكّد أنك في المكان الصحيح (خطوة لا تتخطّاها)
@@ -58,7 +58,7 @@ Test-Path pubspec.yaml
 ```
 Path
 ----
-E:\projects\CliniTime\platform_smart_time-main\doctor-calendar
+E:\projects\CliniTime\ClinicTime-main\doctor-calendar
 True
 ```
 
@@ -88,7 +88,7 @@ flutter run -d web-server --web-port=8081 --web-hostname=127.0.0.1
 1. افتح صفحة الإصدار:
 
 ```
-https://github.com/khaledction/platform_smart_time/releases/tag/second-update
+https://github.com/khaledction/ClinicTime/releases/tag/second-update
 ```
 
 2. حمّل **`ClinicTime-DoctorCalendar-v1.0.0.apk`** (19.4 MB).
@@ -128,8 +128,8 @@ Test-Path .\pubspec.yaml
 
 ```powershell
 git --version          # إن لم يوجد: نزّل Git من git-scm.com
-git clone https://github.com/khaledction/platform_smart_time.git E:\projects\CliniTime\platform_smart_time
-cd E:\projects\CliniTime\platform_smart_time\doctor-calendar
+git clone https://github.com/khaledction/ClinicTime.git E:\projects\CliniTime\ClinicTime
+cd E:\projects\CliniTime\ClinicTime\doctor-calendar
 flutter pub get
 flutter run -d chrome
 ```

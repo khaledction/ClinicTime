@@ -92,7 +92,7 @@ netsh winhttp show proxy
 شغّل VPN أو أي نفق آمن، ثم:
 
 ```powershell
-curl.exe -L --retry 3 -o "$env:TEMP\doctor-calendar.zip" "https://github.com/khaledction/platform_smart_time/releases/download/second-update/doctor-calendar-source.zip"
+curl.exe -L --retry 3 -o "$env:TEMP\doctor-calendar.zip" "https://github.com/khaledction/ClinicTime/releases/download/second-update/doctor-calendar-source.zip"
 ```
 
 ---

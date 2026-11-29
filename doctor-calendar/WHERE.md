@@ -71,7 +71,7 @@ https://8090-ikq6s5g6cown4lmmxpllb.e2b.app
 
 ```powershell
 # اذهب إلى مجلد التطبيق داخل النسخة التي استنسختها
-cd path\to\platform_smart_time\doctor-calendar
+cd path\to\ClinicTime\doctor-calendar
 
 # مرة واحدة فقط (تنزيل الحزم)
 flutter pub get
@@ -96,7 +96,7 @@ flutter run
 
 ```powershell
 # ملاحظة: APK غير محفوظ في git، حمّله من صفحة الإصدار
-Start-Process "https://github.com/khaledction/platform_smart_time/releases/tag/second-update"
+Start-Process "https://github.com/khaledction/ClinicTime/releases/tag/second-update"
 
 # ثم ثبّته على الهاتف
 adb install -r "C:\Users\YOU\Downloads\ClinicTime-DoctorCalendar-v1.0.0.apk"
@@ -107,7 +107,7 @@ adb install -r "C:\Users\YOU\Downloads\ClinicTime-DoctorCalendar-v1.0.0.apk"
 ### د) بناء APK جديد من المصدر
 
 ```powershell
-cd path\to\platform_smart_time\doctor-calendar
+cd path\to\ClinicTime\doctor-calendar
 flutter build apk --release --target-platform android-arm64
 # الناتج: build\app\outputs\flutter-apk\app-release.apk
 ```
@@ -130,7 +130,7 @@ flutter build apk --release --target-platform android-arm64
 ## خامساً: تحديث نسختك بعد أي تعديل أقوم به
 
 ```powershell
-cd path\to\platform_smart_time
+cd path\to\ClinicTime
 git pull
 cd doctor-calendar
 flutter pub get        # فقط إذا تغيّرت الحزم

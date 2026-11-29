@@ -12,7 +12,7 @@
 E:\projects\CliniTime\medigo-main
 ```
 
-هذا **مجلد مشروع آخر (medigo)**، وليس التطبيق الذي بنيناه. تطبيق الرزنامة داخل مجلد اسمه `doctor-calendar`، وهو بدوره داخل مستودع `platform_smart_time`.
+هذا **مجلد مشروع آخر (medigo)**، وليس التطبيق الذي بنيناه. تطبيق الرزنامة داخل مجلد اسمه `doctor-calendar`، وهو بدوره داخل مستودع `ClinicTime`.
 
 ⚠️ **لا تشغّل `flutter run` داخل `medigo-main`** — قد تحاول الحزم والبناء على مشروع ليس لنا.
 
@@ -105,7 +105,7 @@ Get-ChildItem -Path E:\ -Directory -Recurse -Filter "doctor-calendar" -ErrorActi
 **ثم اذهب إلى:**
 
 ```powershell
-cd E:\projects\CliniTime\...\platform_smart_time\doctor-calendar
+cd E:\projects\CliniTime\...\ClinicTime\doctor-calendar
 ```
 
 (استبدل `...` بالمسار الذي ظهر في نتائج البحث)
@@ -121,8 +121,8 @@ Get-ChildItem pubspec.yaml
 
 ```powershell
 cd E:\projects\CliniTime
-git clone https://github.com/khaledction/platform_smart_time.git
-cd platform_smart_time\doctor-calendar
+git clone https://github.com/khaledction/ClinicTime.git
+cd ClinicTime\doctor-calendar
 ```
 
 ---
