@@ -17,7 +17,7 @@
 افتح الملف التالي مباشرة في أي متصفح (دبل كليك):
 
 ```
-doctor-booking-system/clinic-app/index.html
+ClinicTime/clinic-app/index.html
 ```
 
 ثم اضغط زر **«⚡ تجربة سريعة (ترخيص تجريبي)»** — يدخل مباشرة إلى نظام الحجز.
@@ -32,7 +32,7 @@ doctor-booking-system/clinic-app/index.html
 هذه نفس شاشات تطبيق الموبايل (Flutter) لكن تعمل في المتصفح.
 
 ```bash
-cd doctor-booking-system/dist/web-preview
+cd ClinicTime/dist/web-preview
 
 # بايثون (مثبّت على كل الأنظمة تقريباً)
 python3 -m http.server 8080
@@ -49,7 +49,7 @@ php -S localhost:8080      # يحتاج PHP
 
 **التفعيل:** انسخ معرّف الجهاز الظاهر (يبدأ بـ `WEB-`) وولّد له كوداً:
 ```bash
-cd doctor-booking-system/license-tool
+cd ClinicTime/license-tool
 python3 license_generator.py --license --device-id "WEB-XXXXXXXX" --expiry 2027-12-31
 ```
 
@@ -59,14 +59,14 @@ python3 license_generator.py --license --device-id "WEB-XXXXXXXX" --expiry 2027-
 
 1. انقل الملف إلى الهاتف (كيبل / واتساب / Google Drive / أي وسيلة):
    ```
-   doctor-booking-system/dist/clinictime-v1.0.0.apk
+   ClinicTime/dist/clinictime-v1.0.0.apk
    ```
 2. افتح الملف من الهاتف → اضغط **تثبيت**.
 3. إن ظهر تحذير «تثبيت من مصادر غير معروفة» → **السماح** (طبيعي لأنه خارج Google Play).
 4. افتح التطبيق **ClinicTime**.
 5. الشاشة الأولى = التفعيل. اضغط أيقونة النسخ بجانب معرّف الجهاز، وأرسل المعرّف لنفسك، ثم:
    ```bash
-   cd doctor-booking-system/license-tool
+   cd ClinicTime/license-tool
    python3 license_generator.py --register --device-id "ANDROID-xxxxxxxx" --clinic "عيادتي" --months 12
    ```
 6. الصق الكود في التطبيق → **تفعيل التطبيق** → يفتح النظام.
@@ -95,7 +95,7 @@ flutter doctor
 ### التشغيل
 
 ```bash
-cd doctor-booking-system/flutter-app
+cd ClinicTime/flutter-app
 flutter pub get                 # تنزيل الحزم (مرة واحدة)
 flutter devices                 # عرض الأجهزة المتاحة
 flutter run                     # تشغيل على الجهاز/المحاكي المحدد
@@ -125,7 +125,7 @@ flutter build ios                         # iOS (يتطلب macOS + Xcode)
 ## 🔐 الطريقة 5: أداة توليد التراخيص
 
 ```bash
-cd doctor-booking-system/license-tool
+cd ClinicTime/license-tool
 pip install -r requirements.txt        # مرة واحدة
 ```
 
@@ -153,10 +153,10 @@ python3 license_generator.py --gen-keys                  # توليد مفاتي
 
 ```bash
 # اختبارات التحقق من الترخيص (6 اختبارات)
-cd doctor-booking-system/flutter-app && flutter test
+cd ClinicTime/flutter-app && flutter test
 
 # اختبارات خوارزمية التشفير في المتصفح (5 اختبارات)
-cd doctor-booking-system/license-tool && node test_verify.js
+cd ClinicTime/license-tool && node test_verify.js
 ```
 
 ---

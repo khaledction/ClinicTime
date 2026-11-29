@@ -33,7 +33,7 @@
 ### ب) اربط وادفع
 
 ```bash
-cd doctor-booking-system
+cd ClinicTime
 
 # استبدل YOUR-USERNAME باسم حسابك
 git remote add origin https://github.com/YOUR-USERNAME/clinictime.git
@@ -61,7 +61,7 @@ git push -u origin main
 ## الخيار 2: GitLab
 
 ```bash
-cd doctor-booking-system
+cd ClinicTime
 
 # 1) أنشئ مشروعاً فارغاً (Private) على https://gitlab.com/projects/new
 # 2) ثم:
@@ -78,7 +78,7 @@ https://gitlab.com/-/user_settings/personal_access_tokens (صلاحية `write_r
 ## الخيار 3: مستودع خاص على استضافتك
 
 ```bash
-cd doctor-booking-system
+cd ClinicTime
 git remote add origin git@your-server.com:user/clinictime.git
 git push -u origin main
 ```
@@ -106,7 +106,7 @@ git remote -v
 ## 📝 الرفع التالي (بعد أي تعديل)
 
 ```bash
-cd doctor-booking-system
+cd ClinicTime
 git add -A
 git commit -m "وصف التعديل"
 git push

@@ -47,7 +47,7 @@
 ## 📁 بنية المشروع
 
 ```
-doctor-booking-system/
+ClinicTime/
 ├── README.md
 ├── dist/                            ← 📦 مخرجات جاهزة (APK + ويب + صور)
 ├── flutter-app/                     ← 📱 التطبيق الكامل (Flutter)

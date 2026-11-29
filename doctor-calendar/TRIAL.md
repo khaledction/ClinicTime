@@ -25,7 +25,7 @@ flutter --version
 ### أ) إن كان المستودع موجوداً عندك مسبقاً
 
 ```powershell
-cd path\to\doctor-booking-system
+cd path\to\ClinicTime
 git pull
 cd doctor-calendar
 flutter pub get

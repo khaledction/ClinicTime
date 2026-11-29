@@ -69,7 +69,7 @@ cd clinictime-v1
 
 ### 3) العودة مؤقتاً داخل مشروعك الحالي (للمقارنة)
 ```powershell
-cd doctor-booking-system
+cd ClinicTime
 
 git stash                    # احفظ تعديلاتك غير الملتزمة
 git checkout first-update    # اذهب إلى نقطة الاستقرار
