@@ -1,5 +1,9 @@
 # 🏥 ClinicTime — نظام حجز مواعيد العيادات + ترخيص وتفعيل آمن
 
+> 📌 **نقطة الاستقرار:** `first-update` — راجع [FIRST_UPDATE.md](FIRST_UPDATE.md) للتفاصيل وكيفية الرجوع إليها.
+> 🔗 [الإصدار على GitHub](https://github.com/khaledction/platform_smart_time/releases/tag/first-update)
+
+
 نظام متكامل جاهز للبيع، من ثلاثة أجزاء:
 
 | الجزء | الوصف |
