@@ -17,6 +17,8 @@ Future<PaymentResult?> showPaymentSheet(
   BuildContext context, {
   required Appointment appointment,
   required String defaultCurrency,
+  List<int> quickSyp = const [5000, 10000, 15000, 25000, 50000],
+  List<int> quickUsd = const [5, 10, 20, 30, 50],
 }) {
   return showModalBottomSheet<PaymentResult>(
     context: context,
@@ -25,6 +27,8 @@ Future<PaymentResult?> showPaymentSheet(
     builder: (_) => _PaymentSheet(
       appointment: appointment,
       defaultCurrency: defaultCurrency,
+      quickSyp: quickSyp,
+      quickUsd: quickUsd,
     ),
   );
 }
@@ -33,10 +37,14 @@ class _PaymentSheet extends StatefulWidget {
   const _PaymentSheet({
     required this.appointment,
     required this.defaultCurrency,
+    required this.quickSyp,
+    required this.quickUsd,
   });
 
   final Appointment appointment;
   final String defaultCurrency;
+  final List<int> quickSyp;
+  final List<int> quickUsd;
 
   @override
   State<_PaymentSheet> createState() => _PaymentSheetState();
@@ -220,8 +228,8 @@ class _PaymentSheetState extends State<_PaymentSheet> {
               runSpacing: 8,
               children: [
                 for (final v in _currency == 'SYP'
-                    ? const [5000, 10000, 15000, 25000, 50000]
-                    : const [5, 10, 20, 30, 50])
+                    ? widget.quickSyp
+                    : widget.quickUsd)
                   GestureDetector(
                     onTap: () => _quick(v.toDouble()),
                     child: Container(

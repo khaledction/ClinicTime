@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:doctor_calendar/models/appointment.dart';
+import 'package:clinictime/models/appointment.dart';
+import 'package:clinictime/services/reminder_service.dart';
 
 void main() {
   group('منطق منع تعارض المواعيد', () {
@@ -80,6 +81,66 @@ void main() {
       expect(restored.paidAmount, 25000);
       expect(restored.currency, 'SYP');
       expect(restored.start, a.start);
+    });
+  });
+
+  group('رسالة التذكير عبر واتساب', () {
+    final appt = Appointment(
+      id: 'r1',
+      patientName: 'أحمد محمد',
+      phone: '0932111222',
+      start: DateTime(2026, 12, 5, 9, 30),
+      durationMinutes: 30,
+    );
+
+    test('تحتوي الاسم واسم العيادة والطبيب', () {
+      final msg = ReminderService.buildMessage(
+        appointment: appt,
+        clinicName: 'عيادة الأمل',
+        doctorName: 'د. خالد',
+      );
+      expect(msg, contains('أحمد محمد'));
+      expect(msg, contains('عيادة الأمل'));
+      expect(msg, contains('د. خالد'));
+    });
+
+    test('تُدرج العنوان والهاتف والتذييل عند توفّرها', () {
+      final msg = ReminderService.buildMessage(
+        appointment: appt,
+        clinicName: 'عيادة الأمل',
+        doctorName: 'د. خالد',
+        clinicAddress: 'دمشق — المزة',
+        clinicPhone: '+963112222333',
+        footerNote: 'نراكم على خير',
+      );
+      expect(msg, contains('دمشق — المزة'));
+      expect(msg, contains('+963112222333'));
+      expect(msg, contains('نراكم على خير'));
+    });
+
+    test('لا تُدرج حقولاً فارغة', () {
+      final msg = ReminderService.buildMessage(
+        appointment: appt,
+        clinicName: 'عيادة الأمل',
+        doctorName: 'د. خالد',
+        clinicAddress: '   ',
+        clinicPhone: '',
+        footerNote: '',
+      );
+      expect(msg.contains('📍'), isFalse);
+      expect(msg.contains('📞'), isFalse);
+      expect(msg, contains('الصحة والعافية')); // التذييل الافتراضي
+    });
+
+    test('توقيت التذكير يظهر في النص عند تحديده', () {
+      final msg = ReminderService.buildMessage(
+        appointment: appt,
+        clinicName: 'عيادة الأمل',
+        doctorName: 'د. خالد',
+        minutesBefore: 60,
+      );
+      expect(msg, contains('⏰'));
+      expect(msg, contains('ساعة'));
     });
   });
 }

@@ -305,6 +305,8 @@ class _HomeScreenState extends State<HomeScreen> {
       context,
       appointment: a,
       defaultCurrency: store.currency,
+      quickSyp: store.quickAmountsSyp,
+      quickUsd: store.quickAmountsUsd,
     );
     if (res == null) return;
     await store.completeWithPayment(a.id, res.amount);
@@ -328,6 +330,9 @@ class _HomeScreenState extends State<HomeScreen> {
       appointment: a,
       clinicName: store.clinicName,
       doctorName: store.doctorName,
+      clinicAddress: store.clinicAddress,
+      clinicPhone: store.clinicPhone,
+      footerNote: store.footerNote,
     );
     final ok = await ReminderService.sendWhatsApp(
       phone: a.phone!,

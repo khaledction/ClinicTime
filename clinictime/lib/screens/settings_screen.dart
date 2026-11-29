@@ -20,6 +20,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
   late bool _reminder;
   late int _reminderBefore;
   late int _duration;
+  late final TextEditingController _address;
+  late final TextEditingController _clinicTel;
+  late final TextEditingController _footer;
+  late final TextEditingController _quickSyp;
+  late final TextEditingController _quickUsd;
 
   ClinicStore get store => widget.store;
 
@@ -33,12 +38,24 @@ class _SettingsScreenState extends State<SettingsScreen> {
     _reminder = store.reminderDefault;
     _reminderBefore = store.reminderBefore;
     _duration = store.defaultDuration;
+    _address = TextEditingController(text: store.clinicAddress);
+    _clinicTel = TextEditingController(text: store.clinicPhone);
+    _footer = TextEditingController(text: store.footerNote);
+    _quickSyp =
+        TextEditingController(text: store.quickAmountsSyp.join(', '));
+    _quickUsd =
+        TextEditingController(text: store.quickAmountsUsd.join(', '));
   }
 
   @override
   void dispose() {
     _clinic.dispose();
     _doctor.dispose();
+    _address.dispose();
+    _clinicTel.dispose();
+    _footer.dispose();
+    _quickSyp.dispose();
+    _quickUsd.dispose();
     super.dispose();
   }
 
@@ -50,12 +67,30 @@ class _SettingsScreenState extends State<SettingsScreen> {
       reminder: _reminder,
       reminderBeforeMin: _reminderBefore,
       duration: _duration,
+      address: _address.text.trim(),
+      clinicTel: _clinicTel.text.trim(),
+      footer: _footer.text.trim(),
+      quickSyp: _parseAmounts(_quickSyp.text) ?? store.quickAmountsSyp,
+      quickUsd: _parseAmounts(_quickUsd.text) ?? store.quickAmountsUsd,
     );
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text('تم حفظ الإعدادات')),
     );
     Navigator.pop(context);
+  }
+
+  /// يقرأ «5000, 10000» → [5000, 10000] — ويعيد null إن كان فارغاً أو غير صالح
+  List<int>? _parseAmounts(String raw) {
+    final parts = raw
+        .split(',')
+        .map((e) => e.trim())
+        .where((e) => e.isNotEmpty)
+        .map(int.tryParse)
+        .whereType<int>()
+        .where((v) => v > 0)
+        .toList();
+    return parts.isEmpty ? null : parts;
   }
 
   @override
@@ -93,6 +128,117 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     decoration: const InputDecoration(
                       hintText: 'د. أحمد الشريف',
                       prefixIcon: Icon(Icons.person_outline_rounded,
+                          color: AppColors.inkSoft),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const Gap(14),
+
+            // ---------- رسالة التذكير
+            SoftCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Row(
+                    children: [
+                      Icon(Icons.chat_outlined,
+                          size: 18, color: AppColors.primary),
+                      SizedBox(width: 8),
+                      Text(
+                        'رسالة التذكير (واتساب)',
+                        style: TextStyle(
+                            fontSize: 14, fontWeight: FontWeight.w800),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  const Text(
+                    'تظهر هذه البيانات داخل الرسالة المرسلة للمريض.',
+                    style: TextStyle(fontSize: 11.5, color: AppColors.inkSoft),
+                  ),
+                  const Gap(14),
+                  const _Label('عنوان العيادة'),
+                  TextField(
+                    controller: _address,
+                    decoration: const InputDecoration(
+                      hintText: 'مثال: دمشق — المزة، شارع الجلاء',
+                      prefixIcon:
+                          Icon(Icons.place_outlined, color: AppColors.inkSoft),
+                    ),
+                  ),
+                  const Gap(12),
+                  const _Label('هاتف العيادة'),
+                  TextField(
+                    controller: _clinicTel,
+                    keyboardType: TextInputType.phone,
+                    textDirection: TextDirection.ltr,
+                    decoration: const InputDecoration(
+                      hintText: '+963 11 xxx xxxx',
+                      prefixIcon:
+                          Icon(Icons.call_outlined, color: AppColors.inkSoft),
+                    ),
+                  ),
+                  const Gap(12),
+                  const _Label('تذييل الرسالة'),
+                  TextField(
+                    controller: _footer,
+                    maxLines: 2,
+                    decoration: const InputDecoration(
+                      hintText: 'نتمنى لك دوام الصحة والعافية 💚',
+                      prefixIcon: Icon(Icons.format_quote_rounded,
+                          color: AppColors.inkSoft),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const Gap(14),
+
+            // ---------- المبالغ السريعة
+            SoftCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Row(
+                    children: [
+                      Icon(Icons.payments_outlined,
+                          size: 18, color: AppColors.primary),
+                      SizedBox(width: 8),
+                      Text(
+                        'المبالغ السريعة',
+                        style: TextStyle(
+                            fontSize: 14, fontWeight: FontWeight.w800),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  const Text(
+                    'أرقام مفصولة بفاصلة تظهر كأزرار داخل نافذة «تمت الزيارة».',
+                    style: TextStyle(fontSize: 11.5, color: AppColors.inkSoft),
+                  ),
+                  const Gap(14),
+                  const _Label('بالليرة السورية'),
+                  TextField(
+                    controller: _quickSyp,
+                    keyboardType: TextInputType.number,
+                    textDirection: TextDirection.ltr,
+                    decoration: const InputDecoration(
+                      hintText: '5000, 10000, 15000, 25000, 50000',
+                      prefixIcon: Icon(Icons.format_list_numbered_rounded,
+                          color: AppColors.inkSoft),
+                    ),
+                  ),
+                  const Gap(12),
+                  const _Label('بالدولار'),
+                  TextField(
+                    controller: _quickUsd,
+                    keyboardType: TextInputType.number,
+                    textDirection: TextDirection.ltr,
+                    decoration: const InputDecoration(
+                      hintText: '5, 10, 20, 30, 50',
+                      prefixIcon: Icon(Icons.format_list_numbered_rounded,
                           color: AppColors.inkSoft),
                     ),
                   ),

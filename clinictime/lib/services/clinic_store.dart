@@ -13,6 +13,10 @@ class ClinicStore extends ChangeNotifier {
   static const _kReminderBefore = 'ct_reminder_before';
   static const _kDefaultDuration = 'ct_default_duration';
   static const _kOnboarded = 'ct_onboarded';
+  static const _kClinicAddress = 'ct_clinic_address';
+  static const _kClinicPhone = 'ct_clinic_phone';
+  static const _kFooterNote = 'ct_footer_note';
+  static const _kQuickAmounts = 'ct_quick_amounts';
 
   final List<Appointment> _appointments = [];
   SharedPreferences? _prefs;
@@ -24,6 +28,15 @@ class ClinicStore extends ChangeNotifier {
   int reminderBefore = 60;
   int defaultDuration = 30;
   bool onboarded = false;
+
+  // بيانات الرسالة
+  String clinicAddress = '';
+  String clinicPhone = '';
+  String footerNote = '';
+
+  /// قيم المبالغ السريعة لكل عملة — قابلة للضبط من الإعدادات
+  List<int> quickAmountsSyp = const [5000, 10000, 15000, 25000, 50000];
+  List<int> quickAmountsUsd = const [5, 10, 20, 30, 50];
 
   List<Appointment> get all => List.unmodifiable(_appointments);
 
@@ -39,6 +52,24 @@ class ClinicStore extends ChangeNotifier {
     reminderBefore = _prefs!.getInt(_kReminderBefore) ?? reminderBefore;
     defaultDuration = _prefs!.getInt(_kDefaultDuration) ?? defaultDuration;
     onboarded = _prefs!.getBool(_kOnboarded) ?? false;
+    clinicAddress = _prefs!.getString(_kClinicAddress) ?? '';
+    clinicPhone = _prefs!.getString(_kClinicPhone) ?? '';
+    footerNote = _prefs!.getString(_kFooterNote) ?? '';
+    final qa = _prefs!.getString(_kQuickAmounts);
+    if (qa != null) {
+      final parts = qa.split(',').where((e) => e.trim().isNotEmpty);
+      final syp = <int>[];
+      final usd = <int>[];
+      for (final part in parts) {
+        final kv = part.split(':');
+        if (kv.length != 2) continue;
+        final v = int.tryParse(kv[1].trim());
+        if (v == null) continue;
+        (kv[0].trim() == 'USD' ? usd : syp).add(v);
+      }
+      if (syp.isNotEmpty) quickAmountsSyp = syp;
+      if (usd.isNotEmpty) quickAmountsUsd = usd;
+    }
     _sort();
     notifyListeners();
   }
@@ -140,6 +171,11 @@ class ClinicStore extends ChangeNotifier {
     int? reminderBeforeMin,
     int? duration,
     bool? isOnboarded,
+    String? address,
+    String? clinicTel,
+    String? footer,
+    List<int>? quickSyp,
+    List<int>? quickUsd,
   }) async {
     if (clinic != null) {
       clinicName = clinic;
@@ -168,6 +204,27 @@ class ClinicStore extends ChangeNotifier {
     if (isOnboarded != null) {
       onboarded = isOnboarded;
       await _prefs?.setBool(_kOnboarded, isOnboarded);
+    }
+    if (address != null) {
+      clinicAddress = address;
+      await _prefs?.setString(_kClinicAddress, address);
+    }
+    if (clinicTel != null) {
+      clinicPhone = clinicTel;
+      await _prefs?.setString(_kClinicPhone, clinicTel);
+    }
+    if (footer != null) {
+      footerNote = footer;
+      await _prefs?.setString(_kFooterNote, footer);
+    }
+    if (quickSyp != null || quickUsd != null) {
+      if (quickSyp != null) quickAmountsSyp = quickSyp;
+      if (quickUsd != null) quickAmountsUsd = quickUsd;
+      final encoded = [
+        ...quickAmountsSyp.map((v) => 'SYP:$v'),
+        ...quickAmountsUsd.map((v) => 'USD:$v'),
+      ].join(',');
+      await _prefs?.setString(_kQuickAmounts, encoded);
     }
     notifyListeners();
   }

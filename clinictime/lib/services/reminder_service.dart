@@ -18,25 +18,46 @@ class ReminderService {
     required Appointment appointment,
     required String clinicName,
     required String doctorName,
+    String? clinicAddress,
+    String? clinicPhone,
+    String? footerNote,
     int minutesBefore = 0,
   }) {
     final b = StringBuffer();
     b.writeln('مرحباً ${appointment.patientName} 🌿');
     b.writeln();
     b.writeln('نذكّرك بموعدك في *$clinicName*');
-    if (doctorName.trim().isNotEmpty && doctorName.trim() != 'د.') {
-      b.writeln('مع $doctorName');
-    }
+
+    final hasDoctor =
+        doctorName.trim().isNotEmpty && doctorName.trim() != 'د.';
+    if (hasDoctor) b.writeln('مع $doctorName');
+
     b.writeln('🗓 ${_formatDate(appointment.start)}');
     b.writeln('🕐 ${_formatTime(appointment.start)}');
-    b.writeln();
+
     if (minutesBefore > 0) {
-      b.writeln('⏰ الموعد ${_beforeLabel(minutesBefore)} — لا تتأخر.');
+      b.writeln('⏰ الموعد ${_beforeLabel(minutesBefore)}.');
     }
-    b.writeln('نرجو الحضور قبل الموعد بخمس دقائق.');
-    b.writeln('للتأكيد أو التعديل: يمكنك الرد على هذه الرسالة.');
+
+    // عنوان وهاتف العيادة — يظهران فقط إن أُدخلا في الإعدادات
+    if (clinicAddress != null && clinicAddress.trim().isNotEmpty) {
+      b.writeln('📍 ${clinicAddress.trim()}');
+    }
+    if (clinicPhone != null && clinicPhone.trim().isNotEmpty) {
+      b.writeln('📞 ${clinicPhone.trim()}');
+    }
+
     b.writeln();
-    b.write('نتمنى لك دوام الصحة والعافية 💚');
+    b.writeln('نرجو الحضور قبل الموعد بخمس دقائق.');
+    b.writeln('للتأكيد أو تعديل الموعد يمكنك الرد على هذه الرسالة.');
+
+    if (footerNote != null && footerNote.trim().isNotEmpty) {
+      b.writeln();
+      b.write(footerNote.trim());
+    } else {
+      b.writeln();
+      b.write('نتمنى لك دوام الصحة والعافية 💚');
+    }
     return b.toString();
   }
 

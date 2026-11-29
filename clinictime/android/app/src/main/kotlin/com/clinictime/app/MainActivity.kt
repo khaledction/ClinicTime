@@ -1,4 +1,4 @@
-package com.clinictime.doctor_calendar
+package com.clinictime.app
 
 import io.flutter.embedding.android.FlutterActivity
 

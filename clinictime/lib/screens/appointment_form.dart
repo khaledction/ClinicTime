@@ -64,6 +64,9 @@ class _AppointmentFormState extends State<AppointmentForm> {
   late int _reminderBefore;
   Appointment? _conflict;
 
+  /// «المزيد من الخيارات» — مطوي افتراضياً لسرعة الإدخال
+  bool _more = false;
+
   bool get _isEditing => widget.existing != null;
 
   @override
@@ -83,6 +86,12 @@ class _AppointmentFormState extends State<AppointmentForm> {
     _reminder = widget.existing?.reminderEnabled ?? widget.store.reminderDefault;
     _reminderBefore =
         widget.existing?.reminderMinutesBefore ?? widget.store.reminderBefore;
+    // عند التعديل: إذا كان في الموعد بيانات إضافية، افتح «المزيد» تلقائياً
+    final e = widget.existing;
+    _more = e != null &&
+        ((e.phone != null && e.phone!.isNotEmpty) ||
+            (e.note != null && e.note!.isNotEmpty) ||
+            e.durationMinutes != widget.store.defaultDuration);
     _checkConflict();
   }
 
@@ -283,6 +292,16 @@ class _AppointmentFormState extends State<AppointmentForm> {
     );
   }
 
+  /// ملخص ما هو مضبوط داخل «المزيد» — ليظهر في الزر دون فتحه
+  String get _moreHint {
+    final parts = <String>[];
+    if (_phone.text.trim().isNotEmpty) parts.add('هاتف');
+    if (_duration != widget.store.defaultDuration) parts.add('$_duration د');
+    if (_note.text.trim().isNotEmpty) parts.add('ملاحظة');
+    if (_reminder != widget.store.reminderDefault) parts.add('تذكير');
+    return parts.isEmpty ? 'هاتف · مدة · ملاحظة · تذكير' : parts.join(' · ');
+  }
+
   @override
   Widget build(BuildContext context) {
     final bottomInset = MediaQuery.of(context).viewInsets.bottom;
@@ -346,21 +365,6 @@ class _AppointmentFormState extends State<AppointmentForm> {
                     ),
                     const Gap(14),
 
-                    const _Label('رقم الهاتف (اختياري — لإرسال التذكير)'),
-                    TextFormField(
-                      controller: _phone,
-                      keyboardType: TextInputType.phone,
-                      textDirection: TextDirection.ltr,
-                      inputFormatters: [
-                        FilteringTextInputFormatter.allow(RegExp(r'[0-9+\s]')),
-                      ],
-                      decoration: const InputDecoration(
-                        hintText: '+963 9xx xxx xxx',
-                        prefixIcon: Icon(Icons.phone_outlined,
-                            color: AppColors.inkSoft),
-                      ),
-                    ),
-                    const Gap(20),
 
                     // -------- التاريخ والوقت
                     Row(
@@ -407,24 +411,6 @@ class _AppointmentFormState extends State<AppointmentForm> {
                     ),
                     const Gap(20),
 
-                    // -------- المدة
-                    const _Label('مدة الموعد'),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [
-                        for (final d in const [15, 20, 30, 45, 60, 90])
-                          _DurationChip(
-                            minutes: d,
-                            selected: _duration == d,
-                            onTap: () {
-                              setState(() => _duration = d);
-                              _checkConflict();
-                            },
-                          ),
-                      ],
-                    ),
-                    const Gap(16),
 
                     // -------- تنبيه التعارض
                     AnimatedSize(
@@ -463,69 +449,125 @@ class _AppointmentFormState extends State<AppointmentForm> {
                             ),
                     ),
 
-                    // -------- ملاحظة
-                    const _Label('ملاحظة (اختياري)'),
-                    TextFormField(
-                      controller: _note,
-                      maxLines: 2,
-                      decoration: const InputDecoration(
-                        hintText: 'مثال: مراجعة، تنظيف أسنان…',
-                        prefixIcon: Icon(Icons.notes_rounded,
-                            color: AppColors.inkSoft),
-                      ),
+                    // -------- زر «المزيد» — الحقول الاختيارية مطويّة للسرعة
+                    _MoreToggle(
+                      expanded: _more,
+                      hint: _moreHint,
+                      onTap: () => setState(() => _more = !_more),
                     ),
-                    const Gap(18),
 
-                    // -------- تذكير
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 14, vertical: 4),
-                      decoration: BoxDecoration(
-                        color: AppColors.mintSoft,
-                        borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: AppColors.line),
-                      ),
-                      child: SwitchListTile.adaptive(
-                        value: _reminder,
-                        onChanged: (v) => setState(() => _reminder = v),
-                        contentPadding: EdgeInsets.zero,
-                        activeThumbColor: AppColors.primary,
-                        title: const Text(
-                          'تذكير المريض',
-                          style: TextStyle(
-                              fontSize: 14, fontWeight: FontWeight.w700),
-                        ),
-                        subtitle: const Text(
-                          'ستظهر نافذة إرسال رسالة واتساب قبل الموعد',
-                          style: TextStyle(
-                              fontSize: 11.5, color: AppColors.inkSoft),
-                        ),
-                      ),
-                    ),
-                    if (_reminder) ...[
-                      const Gap(10),
-                      const Text(
-                        'قبل الموعد بـ',
-                        style: TextStyle(
-                            fontSize: 12.5,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.inkSoft),
-                      ),
-                      const Gap(8),
-                      Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
-                        children: [
-                          for (final m in const [15, 30, 60, 120, 1440])
-                            _ReminderChip(
-                              label: _reminderLabel(m),
-                              selected: _reminderBefore == m,
-                              onTap: () =>
-                                  setState(() => _reminderBefore = m),
+                    AnimatedSize(
+                      duration: const Duration(milliseconds: 220),
+                      curve: Curves.easeOut,
+                      child: !_more
+                          ? const SizedBox(width: double.infinity)
+                          : Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const Gap(16),
+
+                                const _Label('رقم الهاتف (لإرسال التذكير)'),
+                                TextFormField(
+                                  controller: _phone,
+                                  keyboardType: TextInputType.phone,
+                                  textDirection: TextDirection.ltr,
+                                  inputFormatters: [
+                                    FilteringTextInputFormatter.allow(
+                                        RegExp(r'[0-9+\s]')),
+                                  ],
+                                  decoration: const InputDecoration(
+                                    hintText: '+963 9xx xxx xxx',
+                                    prefixIcon: Icon(Icons.phone_outlined,
+                                        color: AppColors.inkSoft),
+                                  ),
+                                ),
+                                const Gap(16),
+
+                                const _Label('مدة الموعد'),
+                                Wrap(
+                                  spacing: 8,
+                                  runSpacing: 8,
+                                  children: [
+                                    for (final d in const [15, 20, 30, 45, 60, 90])
+                                      _DurationChip(
+                                        minutes: d,
+                                        selected: _duration == d,
+                                        onTap: () {
+                                          setState(() => _duration = d);
+                                          _checkConflict();
+                                        },
+                                      ),
+                                  ],
+                                ),
+                                const Gap(16),
+
+                                const _Label('ملاحظة (اختياري)'),
+                                TextFormField(
+                                  controller: _note,
+                                  maxLines: 2,
+                                  decoration: const InputDecoration(
+                                    hintText: 'مثال: مراجعة، تنظيف أسنان…',
+                                    prefixIcon: Icon(Icons.notes_rounded,
+                                        color: AppColors.inkSoft),
+                                  ),
+                                ),
+                                const Gap(16),
+
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 14, vertical: 4),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.mintSoft,
+                                    borderRadius: BorderRadius.circular(14),
+                                    border: Border.all(color: AppColors.line),
+                                  ),
+                                  child: SwitchListTile.adaptive(
+                                    value: _reminder,
+                                    onChanged: (v) =>
+                                        setState(() => _reminder = v),
+                                    contentPadding: EdgeInsets.zero,
+                                    activeThumbColor: AppColors.primary,
+                                    title: const Text(
+                                      'تذكير المريض عبر واتساب',
+                                      style: TextStyle(
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w700),
+                                    ),
+                                    subtitle: const Text(
+                                      'رسالة جاهزة تُفتح قبل الموعد',
+                                      style: TextStyle(
+                                          fontSize: 11.5,
+                                          color: AppColors.inkSoft),
+                                    ),
+                                  ),
+                                ),
+                                if (_reminder) ...[
+                                  const Gap(10),
+                                  const Text(
+                                    'قبل الموعد بـ',
+                                    style: TextStyle(
+                                        fontSize: 12.5,
+                                        fontWeight: FontWeight.w700,
+                                        color: AppColors.inkSoft),
+                                  ),
+                                  const Gap(8),
+                                  Wrap(
+                                    spacing: 8,
+                                    runSpacing: 8,
+                                    children: [
+                                      for (final m in const [15, 30, 60, 120, 1440])
+                                        _ReminderChip(
+                                          label: _reminderLabel(m),
+                                          selected: _reminderBefore == m,
+                                          onTap: () => setState(
+                                              () => _reminderBefore = m),
+                                        ),
+                                    ],
+                                  ),
+                                ],
+                              ],
                             ),
-                        ],
-                      ),
-                    ],
+                    ),
                     const Gap(22),
 
                     ElevatedButton.icon(
@@ -776,6 +818,80 @@ class _ReminderChip extends StatelessWidget {
               fontWeight: FontWeight.w700,
               color: selected ? Colors.white : AppColors.inkSoft,
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// زر «المزيد من الخيارات» — يفتح الحقول الاختيارية عند الحاجة فقط
+class _MoreToggle extends StatelessWidget {
+  const _MoreToggle({
+    required this.expanded,
+    required this.hint,
+    required this.onTap,
+  });
+
+  final bool expanded;
+  final String hint;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(14),
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: AppColors.line),
+          ),
+          child: Row(
+            children: [
+              Icon(
+                expanded
+                    ? Icons.expand_less_rounded
+                    : Icons.add_circle_outline_rounded,
+                size: 19,
+                color: AppColors.primary,
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      expanded ? 'خيارات أقل' : 'المزيد من الخيارات',
+                      style: const TextStyle(
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.ink,
+                      ),
+                    ),
+                    if (!expanded) ...[
+                      const SizedBox(height: 2),
+                      Text(
+                        hint,
+                        style: const TextStyle(
+                          fontSize: 11,
+                          color: AppColors.hint,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              if (!expanded)
+                const Icon(Icons.keyboard_arrow_down_rounded,
+                    size: 20, color: AppColors.hint),
+            ],
           ),
         ),
       ),
