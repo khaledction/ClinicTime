@@ -169,3 +169,111 @@ Error: No pubspec.yaml file found.
 ```
 
 الإصلاح: أنت خارج مجلد التطبيق. عد إلى المسار الذي فيه `pubspec.yaml` (كما في الخطوة 4).
+
+---
+
+## 🔧 كيف أضيف Flutter إلى PATH؟ (شرح مفصّل)
+
+### قبل أي شيء: تأكد أن Flutter موجود فعلاً
+
+```powershell
+Test-Path "E:\dev\flutter\bin\flutter.bat"
+```
+
+- ظهر **True** ← الملف موجود، تابع إلى إضافة PATH.
+- ظهر **False** ← لم يكتمل التنزيل/الاستخراج. عد إلى الخطوة 1.
+
+---
+
+### الطريقة أ) بواجهة ويندوز (الأوضح، مرة واحدة)
+
+1. اضغط **Win + R** على لوحة المفاتيح.
+2. اكتب `sysdm.cpl` ثم **Enter** — تفتح نافذة «خصائص النظام».
+3. اذهب إلى تبويب **Advanced** (خيارات متقدّمة).
+4. اضغط زر **Environment Variables…** (متغيّرات البيئة) في الأسفل.
+5. في القسم **العُلوي** «User variables for <اسمك>» — **وليس** السفلي (System variables):
+   - حدّد المتغيّر **`Path`** بضغطة واحدة.
+   - اضغط **Edit…** (تعديل).
+6. اضغط **New** (جديد) في القائمة اليمنى.
+7. الصق السطر التالي بالضبط:
+
+```
+E:\dev\flutter\bin
+```
+
+8. اضغط **OK** ← ثم **OK** ← ثم **OK** (ثلاث مرات، كل نافذة على حدة).
+
+> ⚠️ لا تحذف أي سطر موجود في القائمة. فقط أضف سطراً جديداً في الأسفل.
+> ⚠️ أضف مسار **`\bin`** وليس مجلد `flutter` نفسه.
+
+9. **أغلق كل نوافذ PowerShell المفتوحة** وافتح نافذة جديدة (هذه الخطوة إلزامية).
+
+10. تحقّق:
+
+```powershell
+where.exe flutter
+flutter --version
+```
+
+المتوقع في الأول: `E:\dev\flutter\bin\flutter.bat`
+والمتوقع في الثاني: `Flutter 3.35.7 • channel stable`
+
+---
+
+### الطريقة ب) أمر واحد في PowerShell (أسرع)
+
+```powershell
+[Environment]::SetEnvironmentVariable("Path", $env:Path + ";E:\dev\flutter\bin", "User")
+```
+
+ثم:
+
+```powershell
+# تحقّق أن السطر أُضيف فعلاً (اقرأ آخر 3 أسطر)
+[Environment]::GetEnvironmentVariable("Path", "User") -split ';' | Select-Object -Last 3
+```
+
+ثم **أغلق PowerShell وافتحه من جديد**، وأعد:
+
+```powershell
+flutter --version
+```
+
+---
+
+### إن أردت تجربة فورية بدون إضافة PATH
+
+يمكنك دائماً استدعاء Flutter بمساره الكامل:
+
+```powershell
+E:\dev\flutter\bin\flutter.bat pub get
+E:\dev\flutter\bin\flutter.bat run -d chrome
+```
+
+هذا يعمل فوراً بلا أي تعديل على النظام — مفيد للتجربة السريعة.
+
+---
+
+### التراجع (حذف السطر إن أخطأت)
+
+**بالواجهة:** نفس المسار (Win+R ← `sysdm.cpl` ← Advanced ← Environment Variables) ← select `Path` ← Edit ← حدّد سطر `E:\dev\flutter\bin` ← **Delete** ← OK ثلاث مرات.
+
+**بالأمر:**
+
+```powershell
+$p = [Environment]::GetEnvironmentVariable("Path", "User")
+$new = ($p -split ';' | Where-Object { $_ -ne 'E:\dev\flutter\bin' }) -join ';'
+[Environment]::SetEnvironmentVariable("Path", $new, "User")
+```
+
+---
+
+### أخطاء شائعة في هذه الخطوة
+
+| المشكلة | السبب | الحل |
+|---|---|---|
+| `flutter` ما زال غير معروف | لم تُغلق PowerShell | أغلق **كل** النوافذ وافتح جديدة |
+| أضفت السطر في **System** بدل **User** | يحتاج صلاحيات مدير | الأفضل User؛ إن استخدمت System شغّل PowerShell كمسؤول |
+| أضفت `E:\dev\flutter` بدل `E:\dev\flutter\bin` | مسار ناقص | احذف السطر وأضف الصحيح مع `\bin` |
+| المسار مختلف عندك | استخرجت في مكان آخر | استخدم المسار الذي يظهر في نتيجة `Test-Path` |
+| النسخة قديمة بعد التحديث | PATH يشير لنسخة ثم استُبدلت | أعد التحقق بـ `where.exe flutter` |
