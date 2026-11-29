@@ -526,7 +526,6 @@ class _AppointmentFormState extends State<AppointmentForm> {
                                     onChanged: (v) =>
                                         setState(() => _reminder = v),
                                     contentPadding: EdgeInsets.zero,
-                                    activeThumbColor: AppColors.primary,
                                     title: const Text(
                                       'تذكير المريض عبر واتساب',
                                       style: TextStyle(

@@ -181,6 +181,20 @@ ThemeData buildTheme() {
         borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
       ),
     ),
+    switchTheme: SwitchThemeData(
+      thumbColor: WidgetStateProperty.resolveWith((states) {
+        if (states.contains(WidgetState.selected)) {
+          return AppColors.primary;
+        }
+        return const Color(0xFFC9D6D6);
+      }),
+      trackColor: WidgetStateProperty.resolveWith((states) {
+        if (states.contains(WidgetState.selected)) {
+          return AppColors.primary.withAlpha(90);
+        }
+        return AppColors.line;
+      }),
+    ),
     snackBarTheme: SnackBarThemeData(
       behavior: SnackBarBehavior.floating,
       backgroundColor: AppColors.ink,

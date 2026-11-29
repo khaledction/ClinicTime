@@ -314,7 +314,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     value: _reminder,
                     onChanged: (v) => setState(() => _reminder = v),
                     contentPadding: EdgeInsets.zero,
-                    activeThumbColor: AppColors.primary,
                     title: const Text(
                       'تذكير المريض افتراضياً',
                       style: TextStyle(
